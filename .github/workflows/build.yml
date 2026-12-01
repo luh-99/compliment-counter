@@ -16,23 +16,27 @@ jobs:
       - name: Show Xcode version
         run: xcodebuild -version
 
-      - name: Build app (simulator, no signing)
+      - name: Build app (real device, no signing)
         run: |
           cd ComplimentCounter
           xcodebuild \
             -project ComplimentCounter.xcodeproj \
             -scheme ComplimentCounter \
             -configuration Release \
-            -sdk iphonesimulator \
+            -sdk iphoneos \
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
             ONLY_ACTIVE_ARCH=NO \
+            ARCHS=arm64 \
+            VALID_ARCHS=arm64 \
             clean build
 
       - name: Package as IPA
         run: |
           mkdir -p ipa_staging/Payload
-          cp -r ComplimentCounter/build/Build/Products/Release-iphonesimulator/ComplimentCounter.app ipa_staging/Payload/
+          cp -r ComplimentCounter/build/Build/Products/Release-iphoneos/ComplimentCounter.app ipa_staging/Payload/
           cd ipa_staging
           zip -r ../ComplimentCounter.ipa Payload/
           cd ..
