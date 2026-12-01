@@ -18,6 +18,7 @@ jobs:
 
       - name: Build app (simulator, no signing)
         run: |
+          cd ComplimentCounter
           xcodebuild \
             -project ComplimentCounter.xcodeproj \
             -scheme ComplimentCounter \
@@ -31,7 +32,7 @@ jobs:
       - name: Package as IPA
         run: |
           mkdir -p ipa_staging/Payload
-          cp -r build/Build/Products/Release-iphonesimulator/ComplimentCounter.app ipa_staging/Payload/
+          cp -r ComplimentCounter/build/Build/Products/Release-iphonesimulator/ComplimentCounter.app ipa_staging/Payload/
           cd ipa_staging
           zip -r ../ComplimentCounter.ipa Payload/
           cd ..
